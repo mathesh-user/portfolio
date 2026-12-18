@@ -1,5 +1,6 @@
 # Build output
 build
+frontend/build
 dist
 
 # Dependencies
@@ -7,9 +8,12 @@ node_modules
 
 # Lockfiles & generated
 package-lock.json
+playwright-report
+frontend/playwright-report
+test-results
 
 # Static assets
-public
+frontend/public
 
 # Misc
 .vite

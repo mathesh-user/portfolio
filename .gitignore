@@ -4,8 +4,8 @@
 .pnp.js
 
 # production
-/build
-/dist
+build/
+dist/
 
 # misc
 .DS_Store
@@ -41,3 +41,9 @@ secret*.json
 
 # deploy/platform artifacts
 .vercel/
+
+# automated test artifacts
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/

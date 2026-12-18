@@ -1,235 +1,254 @@
-# MotionFolio
+# Mathesh M — Personal Portfolio
 
-> Open-source animated portfolio starter for modern developers.
+Personal developer portfolio for **Mathesh M**, a Full Stack Developer based in Tenkasi, Tamil Nadu, India. Built with React 19, Vite, Tailwind CSS, GSAP ScrollTrigger, Lenis smooth scrolling, and an interactive portfolio terminal backed by an optional serverless Cerebras proxy.
 
-MotionFolio is an open-source animated portfolio starter built with React, Vite,
-Tailwind CSS, GSAP, Lenis, and an optional AI-powered terminal assistant. It helps
-developers build creative portfolio websites faster using reusable motion patterns,
-centralized content data, project case studies, smooth scrolling, and customizable
-sections.
+## 1. Project Overview
 
-Instead of starting from a blank page, you fork the project, edit a few data files,
-swap the assets, and ship a polished animated portfolio.
+This portfolio presents Mathesh M's background, interactive engineering perspectives (`Frontend`, `Backend`, `AI`), verified work highlights, featured project case studies (**Herbix – AI-Based Ayurvedic Plant Identification System** and **Integrated Secretarial Audit and Reporting Portal**), additional builds delivered at DNAsset, engineering approach, categorized technical stack, dated education & experience timeline, and direct contact channels (email, LinkedIn, and GitHub).
 
-## Features
+## 2. About the Portfolio
 
-- **React + Vite** for a fast dev server and optimized production builds.
-- **Tailwind CSS** utility-first styling with a typography plugin.
-- **GSAP animations** for entrance, scroll, and micro-interactions.
-- **ScrollTrigger** for scroll-linked timelines and pinned sections.
-- **Lenis smooth scrolling** integrated with GSAP/ScrollTrigger.
-- **Reusable animation patterns** centralized in `src/utils/gsapAnimate.jsx`.
-- **Centralized portfolio data** so content edits never touch layout code.
-- **Project case study pages** with gallery cards, detail routes, and modals.
-- **Optional AI-powered terminal assistant** with local commands plus an optional
-  LLM-backed chat.
-- **Responsive design** across mobile, tablet, and desktop.
-- **Accessibility-friendly motion**: respects the OS `prefers-reduced-motion`
-  setting in CSS and JS (Lenis, hero parallax, gallery, and shared GSAP helpers all
-  reduce or disable motion when requested).
+- **Owner:** Mathesh M — Full Stack Developer
+- **Location:** Tenkasi, Tamil Nadu, India
+- **Languages:** English (Professional Working Proficiency), Tamil (Native)
+- **Contact:** [mathesh4242@gmail.com](mailto:mathesh4242@gmail.com) · [LinkedIn](https://www.linkedin.com/in/mathesh-m) · [GitHub](https://github.com/mathesh-user)
 
-## Tech Stack
+## 3. Technology Stack
 
-- React 19
-- Vite
-- Tailwind CSS (+ `@tailwindcss/typography`)
-- GSAP + ScrollTrigger
-- Lenis
-- React Router
-- react-markdown, lucide-react, react-icons
+- **Frontend:** React 19, Vite 8, React Router 7, Tailwind CSS 3 (`@tailwindcss/typography`)
+- **Motion & Scrolling:** GSAP 3 + ScrollTrigger, Lenis
+- **Icons & Rendering:** `lucide-react`, `react-icons`, `react-markdown`
+- **Serverless API Proxy:** Vercel Node.js Serverless Function (`api/chat.js` → `backend/api/chat.js`) forwarding requests to the Cerebras Chat Completions API
+- **Fonts:** Instrument Serif (display & italic emphasis), Inter (body), JetBrains Mono (eyebrow labels, metadata & terminal)
 
-## Prerequisites
+## 4. Main Features
 
-- Node.js 22 or newer
-- npm 10 or newer
+- **Editorial Dark Theme:** Near-black `#030303` canvas, `#f5f4f0` primary ink, `1px` architectural hairlines, and a single terracotta accent (`#e07a47`).
+- **Numbered Editorial Structure:** Hero + verified stats strip followed by `01 / About`, `02 / Selected Work` (with `"More ways I build"`), `03 / How I Build`, `04 / Stack`, `05 / Journey`, and `06 / Contact`.
+- **"Choose a Perspective" Tabs:** Interactive `Frontend` / `Backend` / `AI` switcher (click + keyboard arrow support) that dynamically highlights matching featured projects, additional builds, engineering pillars, and technical stack categories.
+- **Featured Case Studies:** Modal overlays from the homepage plus standalone direct-load routes at `/projects/herbix` and `/projects/secretarial-audit-portal`.
+- **Visible Motion Toggle & Reduced Motion:** Navbar `Motion: On/Off` toggle defaulting to the visitor's `prefers-reduced-motion` OS preference and persisted in `localStorage`. When Motion is off, Lenis smooth scrolling, scroll-triggered heading reveals (`RevealHeading`), cursor/magnetic effects, and preloader animations are disabled immediately.
+- **Interactive AI Terminal (`Ctrl/Cmd + K`):** Works completely offline via built-in commands (`help`, `ls`, `cat <slug>`, `about`, `skills`, `experience`, `projects`, `education`, `contact`, `resume`, `history`, `clear`) and optionally answers free-form portfolio questions via `/api/chat`. Silently falls back to local responses if no API key is configured or if the endpoint is unreachable, replying `"I don't have that information."` outside supplied facts.
+- **Server-Side Secret Handling:** API keys never enter the Vite client bundle.
 
-## Installation
+## 5. Project Structure
 
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/zickrian/Portfolio-dev.git
-cd Portfolio-dev
+```text
+.
+├── frontend/
+│   ├── public/
+│   │   ├── favicon.svg                      # Dark "#030303" + "#e07a47" monogram icon
+│   │   ├── manifest.json                    # Web app manifest
+│   │   └── robots.txt
+│   ├── src/
+│   │   ├── components/                      # Hero, StatsStrip, About, ProjectGallery, HowIBuild, TechStack, Journey, Footer, Navbar, ChatWidget
+│   │   │   ├── playground/                  # GameCard, GameHeader, GameLayout
+│   │   │   └── projects/                    # ProjectCaseLayout, ProjectDetailModal, ProjectDetailRouter
+│   │   ├── context/                         # MotionContext (prefers-reduced-motion + localStorage toggle)
+│   │   ├── data/                            # portfolioData, playgroundData, projectMeta, projectDetailsData, sectionRegistry
+│   │   ├── hooks/                           # useLenis, useScrollToGallery
+│   │   ├── pages/                           # Home.jsx, Playground.jsx, games/* (3 standalone games)
+│   │   ├── projectDetails/                  # HerbixDetail, SecretarialAuditDetail, projectRegistry
+│   │   ├── services/                        # aiContext, cerebras (/api/chat client), intentRouter, responseSanitizer, games/*
+│   │   └── utils/                           # easing, gsapAnimate (Gsap, GsapPresence, RevealHeading)
+│   ├── index.html
+│   ├── package.json
+│   ├── playwright.config.mjs
+│   ├── tests/e2e/                           # Playwright browser E2E suite (360px / 768px / 1280px)
+│   ├── postcss.config.js
+│   ├── tailwind.config.js
+│   ├── vercel.json                          # Standalone frontend Vercel config (outputDirectory: "build")
+│   └── vite.config.js                       # Builds to build/ & proxies /api -> :3001
+├── backend/
+│   ├── api/
+│   │   └── chat.js                          # Cerebras SSE proxy handler (server-side secret)
+│   ├── tests/                               # Backend HTTP & handler tests
+│   ├── .env.example
+│   ├── package.json
+│   └── server.js                            # Standalone Node 22 HTTP server (/api/health, /api/chat)
+├── api/
+│   └── chat.js                              # Root Vercel entrypoint forwarding to backend/api/chat.js
+├── tests/
+│   └── unit/                                # Node unit & API proxy tests
+├── .env.example
+├── .gitignore
+├── LICENSE
+├── package.json                             # Root npm workspaces coordinator
+└── vercel.json                              # Full-repo Vercel config (outputDirectory: "frontend/build" + SPA rewrite)
 ```
 
-### 2. Install dependencies
+## 6. Requirements
+
+- **Node.js:** `22.x` or newer
+- **npm:** `10.x` or newer
+
+Verify your installed versions:
 
 ```bash
+node -v
+npm -v
+```
+
+## 7. Installation Instructions
+
+```bash
+git clone https://github.com/mathesh-user/portfolio.git
+cd portfolio
 npm install
 ```
 
-### 3. Start the development server
+## 8. Running Locally
+
+Start the frontend dev server (proxies `/api` requests to `http://127.0.0.1:3001`):
 
 ```bash
-npm run dev
+npm run dev:frontend   # or: npm run dev
 ```
 
-Open the URL Vite prints (typically `http://localhost:5173`).
+*(Optional)* Start the backend API server in a second terminal:
 
-### 4. Build for production
+```bash
+npm run dev:backend    # listens on http://localhost:3001 (/api/health, /api/chat)
+```
+
+Build the production frontend bundle (output goes to `frontend/build/`):
 
 ```bash
 npm run build
 ```
 
-The output is written to the `build/` folder.
-
-### 5. Preview the production build
+Preview the compiled build locally:
 
 ```bash
 npm run preview
 ```
 
-### 6. Pre-deploy check
+Run the build and production dependency security audit:
 
 ```bash
 npm run check
 ```
 
-This runs the production build and audits production dependencies.
+Run automated tests (Node unit/API tests + Playwright E2E):
 
-### Available scripts
-
-- `npm run dev` — start the development server.
-- `npm run start` — alias for `npm run dev`.
-- `npm run build` — create a production build in `build/`.
-- `npm run preview` — preview the local production build.
-- `npm run check` — build + audit production dependencies.
-
-## Environment Variables
-
-The AI terminal assistant is **optional**. Local terminal commands (`help`, `ls`,
-`cat <slug>`, etc.) always work without any keys. The AI chat only activates when an
-API key is present.
-
-Create a `.env` file in the project root:
-
-```env
-VITE_CEREBRAS_API_KEY=your_key_here
+```bash
+npm test            # run unit/API and Playwright E2E suites
+npm run test:unit   # API proxy validation, slug integrity, hygiene, intent router
+npm run test:e2e    # headless Chromium E2E across 360px / 768px / 1280px
 ```
 
-A legacy prefix is also read for backward compatibility:
+## 9. AI Terminal Configuration
 
-```env
-REACT_APP_CEREBRAS_API_KEY=your_key_here
-```
+Press `Ctrl+K` (`Cmd+K` on macOS) or click the terminal button in the bottom-right corner to open the terminal.
 
-> ⚠️ **Security warning — read this before deploying.**
-> Vite inlines every `VITE_*` (and here, `REACT_APP_*`) variable into the **client
-> bundle**. Any key you put in `.env` ships to the browser and is publicly readable
-> by anyone who opens your site. The direct-from-frontend call in
-> `src/services/cerebras.js` is **demo-only**. For production, route AI requests
-> through a server-side / serverless proxy that holds the key as a server secret.
-> See [`docs/ai-terminal.md`](docs/ai-terminal.md) and [`SECURITY.md`](SECURITY.md).
+Built-in commands always work without an API key:
 
-Notes:
+| Command | Description |
+| --- | --- |
+| `help` | List all available commands |
+| `about` | Name, role, location, languages, and summary |
+| `skills` | Categorized technical skills |
+| `experience` | Work and internship experience |
+| `projects` | Featured and additional projects |
+| `education` | Academic background |
+| `ls` | List featured project case-study slugs |
+| `cat <slug>` | Show full summary for `herbix` or `secretarial-audit-portal` |
+| `contact` | Email, LinkedIn, and GitHub links |
+| `resume` | Resume PDF download link (once uploaded) |
+| `history` | View previous terminal inputs |
+| `clear` | Clear terminal history output |
 
-- No API key → local commands still work; AI responses are simply disabled.
-- AI responses activate only when one of the keys above is available.
+To edit command output or grounded prompt facts, update `frontend/src/data/portfolioData.js`, `frontend/src/data/projectDetailsData.js`, `frontend/src/services/aiContext.js`, `backend/api/chat.js`, and `COMMANDS` in `frontend/src/components/ChatWidget.jsx`.
 
-## Customization Guide
+## 10. Cerebras API Configuration
 
-You can change most content without touching layout or animation code. Full details
-are in [`docs/customization.md`](docs/customization.md). Quick reference:
+The Cerebras integration is **optional**. When enabled:
 
-- **Profile, experience, tech stack, projects, achievements, capabilities:**
-  `src/data/portfolioData.js`
-- **Generic placeholder/example content** to copy from:
-  `src/data/examplePortfolioData.js`
-- **Project gallery card metadata:** `src/data/projectMeta.js`
-- **Project case study details (used by `cat <slug>` and detail pages):**
-  `src/data/projectDetailsData.js`
-- **Navigable sections (navbar + chat):** `src/data/sectionRegistry.js`
-- **Custom per-project detail routes:** `src/projectDetails/projectRegistry.js`
-- **Theme/colors and fonts:** `tailwind.config.js` and `src/index.css`
-- **Reusable animations:** `src/utils/gsapAnimate.jsx`
-- **Terminal commands:** `COMMANDS` in `src/components/ChatWidget.jsx`
-- **AI assistant behavior/persona:** `src/services/aiContext.js` and
-  `src/services/cerebras.js`
+- Browser requests go only to `POST /api/chat` (`frontend/src/services/cerebras.js`).
+- `api/chat.js` (delegating to `backend/api/chat.js`) runs server-side on Vercel, validates incoming payloads, caps messages (`8` recent messages, `500` characters max per message), enforces a grounded system prompt on the server, reads `process.env.CEREBRAS_API_KEY`, and streams SSE responses from `https://api.cerebras.ai/v1/chat/completions` (`model: "gpt-oss-120b"`).
+- Never prefix this secret with `VITE_` or commit `.env` to Git.
 
-### Add a new project
+## 11. Testing with Vercel CLI
 
-1. Add card metadata in `src/data/projectMeta.js`.
-2. Add matching detail data with the same `slug` in `src/data/projectDetailsData.js`.
-3. (Optional) Create a custom detail component in `src/projectDetails/`.
-4. Register that component in `src/projectDetails/projectRegistry.js`.
+Plain `npm run dev` serves only the Vite frontend (so free-form questions silently use the local terminal fallback). To test the `/api/chat` serverless function locally:
 
-### Add a new section
+1. Install the Vercel CLI globally (once):
 
-1. Add the section to `src/data/sectionRegistry.js`.
-2. Ensure the rendered component has a matching `elementId`.
-3. The chat widget and intent router pick it up automatically.
+   ```bash
+   npm install -g vercel
+   ```
 
-## Project Structure
+2. Create a local `.env` file from the template and paste your Cerebras API key:
 
-```text
-.
-├── index.html
-├── public/                 # static assets (images, og image, cv, favicon)
-├── docs/                   # customization, AI terminal, and roadmap docs
-├── src/
-│   ├── components/         # UI sections and widgets
-│   │   └── projects/       # project gallery + detail modal
-│   ├── data/               # centralized content + example data
-│   ├── hooks/              # custom hooks (e.g., Lenis)
-│   ├── pages/              # route-level pages (Home)
-│   ├── projectDetails/     # custom per-project detail components + registry
-│   ├── services/           # AI context, Cerebras client, intent router
-│   └── utils/              # reusable animation + easing helpers
-├── tailwind.config.js
-├── vite.config.js
-└── build/                  # production output (generated)
-```
+   ```bash
+   cp .env.example .env
+   ```
 
-## Roadmap
+   ```env
+   CEREBRAS_API_KEY=your_cerebras_api_key_here
+   ```
 
-See [`docs/roadmap.md`](docs/roadmap.md) for the full list. Highlights:
+3. Run the local Vercel runtime:
 
-- Add a template mode with sample data toggle.
-- Add multiple theme presets.
-- Improve `prefers-reduced-motion` coverage.
-- Extract reusable animation hooks.
-- Add more portfolio section examples.
-- Add a serverless proxy example for the AI terminal.
-- Add an accessibility audit checklist.
-- Add a performance optimization guide.
+   ```bash
+   vercel dev
+   ```
 
-## Contributing
+## 12. Deployment to Vercel
 
-Contributions are welcome! Please read [`CONTRIBUTING.md`](CONTRIBUTING.md) for setup,
-branch naming, coding style, and pull request guidelines, and follow our
-[`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).
+1. Push this repository to GitHub.
+2. Import the repository in the [Vercel Dashboard](https://vercel.com/).
+3. Vercel automatically reads `vercel.json`:
+   - **Build Command:** `npm run build`
+   - **Output Directory:** `frontend/build` (or `build` when deploying `frontend/` standalone)
+   - **SPA Rewrite:** `/((?!api/).*)` → `/index.html` (ensures `/projects/herbix` and `/projects/secretarial-audit-portal` load cleanly on direct load and refresh without intercepting `/api/chat`).
+4. *(Optional — for LLM answers in the terminal)* Open **Project Settings → Environment Variables**, add `CEREBRAS_API_KEY` with your secret key (Production / Preview), and redeploy.
+5. *(Optional)* Connect your custom domain under **Project Settings → Domains**, then update the `TODO:` canonical and Open Graph URLs in `frontend/index.html`.
 
-Good first contributions:
+## 13. Environment Variables
 
-- Add a new theme preset.
-- Add a new reusable animation pattern.
-- Improve accessibility or `prefers-reduced-motion` coverage.
-- Add a serverless proxy example for the AI assistant.
+| Variable | Scope | Required | Description |
+| --- | --- | --- | --- |
+| `CEREBRAS_API_KEY` | Server-side only (`api/chat.js`) | No | Cerebras API key enabling streamed AI answers in the terminal. Leave unset to operate strictly with offline local commands. |
 
-## Security
+All `.env` and `.env.*` files (except `.env.example`) are excluded via `.gitignore`.
 
-`VITE_*` / `REACT_APP_*` environment variables are **exposed to the browser**. Never
-put private API keys directly in frontend code for production — use a server-side or
-serverless proxy. To report a vulnerability or for full guidance, see
-[`SECURITY.md`](SECURITY.md).
+## Interactive Playground
 
-## Deploy
+In addition to Mathesh M's portfolio sections and professional case studies, the site includes a dedicated client-side **Interactive Playground** with three standalone browser mini-games. These games live separately from professional experience and featured engineering projects and require no backend or API key to play.
 
-Deploy the generated `build/` folder to any static host (Netlify, Vercel, Cloudflare
-Pages, GitHub Pages, etc.). Because this is an SPA, configure a rewrite/fallback so all
-routes serve `index.html`; otherwise deep links such as project detail routes will 404
-on direct load.
+### How to Access
 
-## Troubleshooting
+- Click **Playground** in the top navigation bar or footer, or visit `/playground` directly.
+- Each game has its own route, independent React state, instructions, restart controls, and **Back to Playground** navigation.
 
-- **AI not responding:** check `.env`, confirm the API key is set, then restart the dev
-  server.
-- **Commands work but AI fails:** usually a missing/invalid key, rate limit, or network
-  issue.
-- **Build not where expected:** output is in `build/`, not `dist/`.
-- **GitHub stats empty:** likely public API rate limiting.
+### Available Games & Routes
 
-## License
+| Game | Route | Category | Controls |
+| --- | --- | --- | --- |
+| **Playground Landing** | `/playground` | Mini-Games Hub | Browse all 3 games and launch via **Play Now** |
+| **Guess the Number** | `/playground/guess-the-number` | Logic & Deduction | Select Easy (`1–50`), Medium (`1–100`), or Hard (`1–500`), type a guess, and press `Enter` or **Submit Guess** |
+| **Rock Paper Scissors** | `/playground/rock-paper-scissors` | Quick Reflexes | Select **Rock**, **Paper**, or **Scissors** by click or keyboard; use **Play Again** or **Reset Score** |
+| **Tic Tac Toe** | `/playground/tic-tac-toe` | Board Strategy | Switch between **Player vs Player** and **Vs Computer** (`X` or `O`); click/focus grid cells; use **Restart Game** or **New Game** |
 
-Licensed under the [MIT License](LICENSE). Copyright (c) 2026 Firdaus Zickrian.
+### Playground Technologies
+
+- **UI & Routing:** React 19 functional components and hooks, React Router 7 lazy-loaded routes, Tailwind CSS (`#030303` / `#e07a47` dark editorial theme), `lucide-react` icons, and custom geometric SVG illustrations (no additional third-party UI or game libraries).
+- **Decoupled Game Logic:** Pure JavaScript modules under `frontend/src/services/games/` (`guessNumberLogic.js`, `rockPaperScissorsLogic.js`, `ticTacToeLogic.js`) covered by Node unit tests and Playwright E2E tests.
+
+## 14. Asset & Personalization Instructions
+
+1. **Hero tagline choice:** Pick your preferred 3-word tagline from `profile.heroTaglineOptions` in `frontend/src/data/portfolioData.js` and assign it to `profile.heroTagline`.
+2. **Profile photograph:** Add your photo to `frontend/public/profile.webp` (or `.jpg`/`.png`) and set `assets.profilePhoto` in `frontend/src/data/portfolioData.js` to `"/profile.webp"`.
+3. **Resume PDF:** Place your resume at `frontend/public/cv.pdf` and set `assets.resumePdf` in `frontend/src/data/portfolioData.js` to `"/cv.pdf"`. This automatically displays the **Download Resume** button in the hero section and enables the download link in the terminal `resume` command.
+4. **Featured project screenshots:** Place images inside `frontend/public/projects/` (e.g. `herbix.webp`, `secretarial-audit-portal.webp`) and update `img` in `frontend/src/data/projectMeta.js` and `heroImg` in `frontend/src/data/projectDetailsData.js`.
+5. **Live & repository URLs:** Fill in `links.live` and `links.repo` inside `frontend/src/data/projectDetailsData.js` (and optional `liveUrl` entries in `otherProjects` inside `frontend/src/data/portfolioData.js`).
+6. **Social sharing image (Open Graph):** Add a `1200×630` PNG at `frontend/public/og-image.png` and update `og:image`, `twitter:image`, `og:url`, and the canonical link in `frontend/index.html`.
+
+---
+
+## License & Attribution
+
+Licensed under the [MIT License](LICENSE).
+
+Based on MotionFolio by Firdaus Zickrian (MIT).
